@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список книг</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .book { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+        .title { font-weight: bold; font-size: 1.2em; }
+        .authors { color: #555; }
+        .description { margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Список книг</h1>
+
+    {% for book in books %}
+        <div class="book">
+            <div class="title">{{ book.title }}</div>
+            {% if book.subtitle %}
+                <div class="subtitle">{{ book.subtitle }}</div>
+            {% endif %}
+            <div class="authors">{{ book.authors }}</div>
+            <div class="categories">{{ book.categories }}</div>
+            <div class="published_year">Год издания: {{ book.published_year }}</div>
+            <div class="rating">Рейтинг: {{ book.average_rating }} ({{ book.ratings_count }} оценок)</div>
+            <div class="pages">Страниц: {{ book.num_pages }}</div>
+            <div class="description">{{ book.description }}</div>
+            {% if book.thumbnail %}
+                <div class="thumbnail">
+                    <img src="{{ book.thumbnail }}" alt="{{ book.title }}" width="100">
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+</body>
+</html>
